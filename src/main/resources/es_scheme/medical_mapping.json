@@ -1,0 +1,96 @@
+[{"medical" : {
+  "mappings" : {
+      "properties": {
+
+        "id": {
+        "type": "keyword",
+        "ignore_above": 256
+        },
+
+        "name": {
+        "type": "text",
+        "fields": {
+        "keyword": {
+        "type": "keyword",
+        "ignore_above": 256
+        }
+        }
+        },
+
+        "symptom": {
+          "type": "keyword",
+          "ignore_above": 8192
+        },
+
+        "acompany": {
+        "type": "text"
+        },
+
+        "desc": {
+        "type": "text"
+        },
+
+        "prevent": {
+        "type": "text"
+        },
+
+        "cause": {
+        "type": "text"
+        },
+
+        "getProb": {
+        "type": "keyword",
+        "ignore_above": 256
+        },
+
+        "easyGet": {
+        "type": "text"
+        },
+
+        "cure_department": {
+        "type": "text"
+        },
+
+        "cure_way": {
+        "type": "text"
+        },
+
+        "cure_lasttime": {
+        "type": "text"
+        },
+
+        "cured_prob": {
+        "type": "text"
+        },
+
+        "common_drug": {
+          "type": "text"
+        },
+
+        "recommand_drug": {
+          "type": "text"
+        },
+
+        "not_eat": {
+          "type": "text"
+        },
+
+        "do_eat": {
+          "type": "text"
+        },
+
+        "recommand_eat": {
+          "type": "text"
+        },
+
+        "check": {
+          "type": "text"
+        },
+
+        "drug_detail": {
+          "type": "text"
+        }
+}
+  }
+}
+}]

@@ -1,0 +1,43 @@
+services:
+  neo4j:
+    image: neo4j:3.5.22
+    container_name: intelligent-medical-neo4j
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/123
+      NEO4J_dbms_memory_heap_max__size: 1G
+      NEO4J_dbms_security_procedures_unrestricted: apoc.*
+      NEO4J_apoc_import_file_enabled: "true"
+      NEO4J_apoc_export_file_enabled: "true"
+    volumes:
+      - neo4j_data:/data
+      - ./neo4j/plugins:/plugins
+      - ./src/main/resources/kg_input_data:/var/lib/neo4j/import/kg_input_data:ro
+    restart: unless-stopped
+
+  elasticsearch:
+    image: elasticsearch:7.12.0
+    container_name: intelligent-medical-es
+    ports:
+      - "9201:9200"
+    environment:
+      discovery.type: single-node
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+      xpack.security.enabled: "false"
+      xpack.security.http.ssl.enabled: "false"
+      xpack.security.transport.ssl.enabled: "false"
+      network.host: 0.0.0.0
+      http.host: 0.0.0.0
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+    restart: unless-stopped
+
+volumes:
+  neo4j_data:
+  es_data:
